@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  powershell-check:
+    name: PowerShell Check (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate PowerShell AST & hygiene
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $scripts = Get-ChildItem -Path scripts -Filter '*.ps1' -ErrorAction SilentlyContinue
+          foreach ($s in $scripts) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile($s.FullName, [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count -gt 0) {
+              Write-Error "Syntax errors in $($s.Name): $($errors | Out-String)"
+            }
+            Write-Host "AST OK: $($s.Name)"
+          }
+          if (Test-Path evals/evals.json) {
+            Get-Content evals/evals.json -Raw | ConvertFrom-Json | Out-Null
+            Write-Host "JSON OK: evals/evals.json"
+          }

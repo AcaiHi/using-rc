@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="814" height="746" viewBox="0 0 814 746">
+<rect x="0" y="0" width="814" height="746" fill="#FFFFFF"/>
+<title>using-rc (rcctl) 執行與防護流程</title>
+
+<!-- Phase swimband fills -->
+<rect x="4" y="4" width="806" height="300" fill="#F8FAFC"/>
+<rect x="4" y="306" width="806" height="150" fill="#F0FDFA"/>
+<rect x="4" y="458" width="806" height="252" fill="#EFF6FF"/>
+<!-- Phase left accent bars -->
+<rect x="4" y="4" width="4" height="300" fill="#475569"/>
+<rect x="4" y="306" width="4" height="150" fill="#0D9488"/>
+<rect x="4" y="458" width="4" height="252" fill="#2563EB"/>
+<!-- Phase dividers -->
+<g stroke="#E2E8F0" stroke-width="1">
+<line x1="4" y1="305" x2="810" y2="305"/>
+<line x1="4" y1="457" x2="810" y2="457"/>
+<line x1="4" y1="711" x2="810" y2="711"/>
+</g>
+
+<!-- Control flow edges -->
+<path d="M375 36 V48" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M375 102 V114" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M375 168 V180" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M375 210 V232" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M375 286 V318" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M375 372 V384" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M375 438 V470" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M375 524 V536" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M375 590 V602" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M375 656 V668" stroke="#334155" stroke-width="1.2" fill="none"/>
+<polygon points="375,54 371.5,47 378.5,47" fill="#334155"/>
+<polygon points="375,120 371.5,113 378.5,113" fill="#334155"/>
+<polygon points="375,186 371.5,179 378.5,179" fill="#334155"/>
+<polygon points="375,238 371.5,231 378.5,231" fill="#334155"/>
+<polygon points="375,324 371.5,317 378.5,317" fill="#334155"/>
+<polygon points="375,390 371.5,383 378.5,383" fill="#334155"/>
+<polygon points="375,476 371.5,469 378.5,469" fill="#334155"/>
+<polygon points="375,542 371.5,535 378.5,535" fill="#334155"/>
+<polygon points="375,608 371.5,601 378.5,601" fill="#334155"/>
+<polygon points="375,674 371.5,667 378.5,667" fill="#334155"/>
+
+<!-- Side rails -->
+<path d="M389 198 H781 Q789 198 789 206 V675 Q789 683 781 683 H390.5" stroke="#2563EB" stroke-width="1.6" fill="none"/>
+<polygon points="384,683 391.5,679.2 391.5,686.8" fill="#2563EB"/>
+
+<!-- UML nodes -->
+<circle cx="375" cy="29" r="7" fill="#0F172A"/>
+<rect x="243" y="54" width="264" height="48" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="243" y="120" width="264" height="48" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<polygon points="375,186 389,198 375,210 361,198" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="243" y="238" width="264" height="48" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="243" y="324" width="264" height="48" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+<rect x="243" y="390" width="264" height="48" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+<rect x="243" y="476" width="264" height="48" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="243" y="542" width="264" height="48" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="243" y="608" width="264" height="48" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<circle cx="375" cy="683" r="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+<circle cx="375" cy="683" r="5" fill="#0F172A"/>
+
+<!-- Step labels -->
+<text x="375" y="74" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">驗證參數與防呆規則</text>
+<text x="375" y="90" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">檢查目錄、引號規則、GUID 與權限模式</text>
+<text x="375" y="140" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">執行 Win32 環境預檢</text>
+<text x="375" y="156" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">查可用記憶體 &gt;= 2GB 與互動式桌面</text>
+<text x="375" y="258" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">掃描既有對話紀錄</text>
+<text x="375" y="274" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">--auto-resume 尋回最新使用者 GUID</text>
+<text x="375" y="344" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">清理繼承環境變數</text>
+<text x="375" y="360" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">移除暫態 CLAUDE*、NO_COLOR 與 WT_*</text>
+<text x="375" y="410" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">開啟 Windows Terminal 新頁籤</text>
+<text x="375" y="426" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">執行 claude -n 名稱 --remote-control 名稱 ; exit 0</text>
+<text x="375" y="496" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">讀取遠端 PEB 命令列</text>
+<text x="375" y="512" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">Toolhelp32 + NT API 比對含／無引號名稱</text>
+<text x="375" y="562" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">走訪祖先鏈確認終端宿主</text>
+<text x="375" y="578" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">驗證 WindowsTerminal.exe（避開 bg-shell 回收）</text>
+<text x="375" y="628" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="11" font-weight="bold" fill="#0F172A">輸出 PID 與程序鏈結果</text>
+<text x="375" y="644" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9" fill="#64748B">支援 list 盤點與 close 只停 claude 關頁籤</text>
+
+<!-- Guard and branch labels -->
+<text x="353" y="201.5" text-anchor="end" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#0F172A">桌面與記憶體均達標？</text>
+<text x="395" y="192" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#0F172A">[阻擋]</text>
+<text x="368" y="223" text-anchor="end" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#0F172A">[通過]</text>
+<text x="587" y="211" text-anchor="middle" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#2563EB">隔離桌面 Exit 8（印手動指令）/ 低記憶體 Exit 4</text>
+
+<!-- Phase headers -->
+<text x="20" y="26" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#475569">階段一：前置驗證與桌面預檢</text>
+<text x="20" y="41" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#64748B">零 WMI / 毫秒級 Win32 檢查</text>
+<text x="20" y="328" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#0D9488">階段二：環境淨化與終端掛載</text>
+<text x="20" y="343" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#64748B">隔絕子會話污染與單色輸出</text>
+<text x="20" y="480" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#2563EB">階段三：遠端 PEB 驗證與生命週期</text>
+<text x="20" y="495" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="10" fill="#64748B">確保進程樹安全脫離低記憶體回收</text>
+
+<!-- Callout notes -->
+<path d="M515 348 Q541 330 567 342" stroke="#0D9488" stroke-width="1" fill="none"/>
+<circle cx="515" cy="348" r="3.2" fill="#0D9488"/>
+<text x="573" y="345" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#334155">保留登錄檔永久設定的 User/Machine 變數</text>
+
+<!-- Legend -->
+<circle cx="230.23" cy="730" r="5" fill="#0F172A"/>
+<circle cx="247.23" cy="730" r="6.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="247.23" cy="730" r="3.5" fill="#0F172A"/>
+<text x="261.23" y="733.5" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#334155">初始／終止</text>
+<rect x="331.1" y="723" width="24" height="14" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<text x="361.1" y="733.5" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#334155">活動節點</text>
+<polygon points="430,723 439,730 430,737 421,730" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<text x="445" y="733.5" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#334155">決策／匯合</text>
+<line x1="514.88" y1="730" x2="536.38" y2="730" stroke="#2563EB" stroke-width="1.6"/>
+<polygon points="542.88,730 535.38,726.2 535.38,733.8" fill="#2563EB"/>
+<text x="548.88" y="733.5" font-family="'Microsoft JhengHei', 'Noto Sans TC', 'Segoe UI', sans-serif" font-size="9.5" fill="#334155">條件跳轉</text>
+</svg>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="986" height="746" viewBox="0 0 986 746">
+<rect x="0" y="0" width="986" height="746" fill="#FFFFFF"/>
+<title>using-rc (rcctl) Preflight, Launch, and Lifecycle Flow</title>
+
+<!-- Phase swimband fills -->
+<rect x="4" y="4" width="978" height="300" fill="#F8FAFC"/>
+<rect x="4" y="306" width="978" height="150" fill="#F0FDFA"/>
+<rect x="4" y="458" width="978" height="252" fill="#EFF6FF"/>
+<!-- Phase left accent bars -->
+<rect x="4" y="4" width="4" height="300" fill="#475569"/>
+<rect x="4" y="306" width="4" height="150" fill="#0D9488"/>
+<rect x="4" y="458" width="4" height="252" fill="#2563EB"/>
+<!-- Phase dividers -->
+<g stroke="#E2E8F0" stroke-width="1">
+<line x1="4" y1="305" x2="982" y2="305"/>
+<line x1="4" y1="457" x2="982" y2="457"/>
+<line x1="4" y1="711" x2="982" y2="711"/>
+</g>
+
+<!-- Control flow edges -->
+<path d="M485 36 V48" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M485 102 V114" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M485 168 V180" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M485 210 V232" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M485 286 V318" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M485 372 V384" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M485 438 V470" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M485 524 V536" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M485 590 V602" stroke="#334155" stroke-width="1.2" fill="none"/>
+<path d="M485 656 V668" stroke="#334155" stroke-width="1.2" fill="none"/>
+<polygon points="485,54 481.5,47 488.5,47" fill="#334155"/>
+<polygon points="485,120 481.5,113 488.5,113" fill="#334155"/>
+<polygon points="485,186 481.5,179 488.5,179" fill="#334155"/>
+<polygon points="485,238 481.5,231 488.5,231" fill="#334155"/>
+<polygon points="485,324 481.5,317 488.5,317" fill="#334155"/>
+<polygon points="485,390 481.5,383 488.5,383" fill="#334155"/>
+<polygon points="485,476 481.5,469 488.5,469" fill="#334155"/>
+<polygon points="485,542 481.5,535 488.5,535" fill="#334155"/>
+<polygon points="485,608 481.5,601 488.5,601" fill="#334155"/>
+<polygon points="485,674 481.5,667 488.5,667" fill="#334155"/>
+
+<!-- Side rails -->
+<path d="M499 198 H953 Q961 198 961 206 V675 Q961 683 953 683 H500.5" stroke="#2563EB" stroke-width="1.6" fill="none"/>
+<polygon points="494,683 501.5,679.2 501.5,686.8" fill="#2563EB"/>
+
+<!-- UML nodes -->
+<circle cx="485" cy="29" r="7" fill="#0F172A"/>
+<rect x="346" y="54" width="278" height="48" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="346" y="120" width="278" height="48" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<polygon points="485,186 499,198 485,210 471,198" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="346" y="238" width="278" height="48" rx="7" fill="#FFFFFF" stroke="#475569" stroke-width="1.4"/>
+<rect x="346" y="324" width="278" height="48" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+<rect x="346" y="390" width="278" height="48" rx="7" fill="#FFFFFF" stroke="#0D9488" stroke-width="1.4"/>
+<rect x="346" y="476" width="278" height="48" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="346" y="542" width="278" height="48" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<rect x="346" y="608" width="278" height="48" rx="7" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.4"/>
+<circle cx="485" cy="683" r="9" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.4"/>
+<circle cx="485" cy="683" r="5" fill="#0F172A"/>
+
+<!-- Step labels -->
+<text x="485" y="74" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A">Validate Arguments and Guards</text>
+<text x="485" y="90" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#64748B">Check directory, quoting rules, GUID, and mode</text>
+<text x="485" y="140" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A">Run Win32 Environment Preflight</text>
+<text x="485" y="156" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#64748B">Check free RAM &gt;= 2GB and interactive desktop</text>
+<text x="485" y="258" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A">Scan Project Transcripts</text>
+<text x="485" y="274" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#64748B">Locate latest user-turn GUID on --auto-resume</text>
+<text x="485" y="344" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A">Sanitize Inherited Environment</text>
+<text x="485" y="360" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#64748B">Strip transient CLAUDE*, NO_COLOR, and WT_*</text>
+<text x="485" y="410" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A">Launch Windows Terminal Tab</text>
+<text x="485" y="426" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#64748B">Run claude -n Name --remote-control Name ; exit 0</text>
+<text x="485" y="496" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A">Read Remote PEB CommandLine</text>
+<text x="485" y="512" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#64748B">Toolhelp32 + NT API name matching</text>
+<text x="485" y="562" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A">Walk Ancestor Process Chain</text>
+<text x="485" y="578" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#64748B">Verify WindowsTerminal.exe host (safe from reaper)</text>
+<text x="485" y="628" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="11" font-weight="bold" fill="#0F172A">Report PID and Process Chain</text>
+<text x="485" y="644" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9" fill="#64748B">Supports list audit and graceful tab close</text>
+
+<!-- Guard and branch labels -->
+<text x="463" y="201.5" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#0F172A">Desktop and RAM Ready?</text>
+<text x="505" y="192" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#0F172A">[Blocked]</text>
+<text x="478" y="223" text-anchor="end" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#0F172A">[Pass]</text>
+<text x="728" y="211" text-anchor="middle" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#2563EB">Isolated Exit 8 (print command) / Low RAM Exit 4</text>
+
+<!-- Phase headers -->
+<text x="20" y="26" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#475569">Phase 1: Validation and Win32 Preflight</text>
+<text x="20" y="41" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#64748B">Zero WMI / sub-millisecond Win32 checks</text>
+<text x="20" y="328" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#0D9488">Phase 2: Environment Sanitization and Launch</text>
+<text x="20" y="343" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#64748B">Prevent child-session and monochrome leaks</text>
+<text x="20" y="480" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="bold" fill="#2563EB">Phase 3: Remote PEB Verification and Lifecycle</text>
+<text x="20" y="495" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="10" fill="#64748B">Guarantee safe hosting outside low-memory reaper</text>
+
+<!-- Callout notes -->
+<path d="M632 348 Q658 330 684 342" stroke="#0D9488" stroke-width="1" fill="none"/>
+<circle cx="632" cy="348" r="3.2" fill="#0D9488"/>
+<text x="690" y="345" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#334155">Preserves persistent User/Machine Registry keys</text>
+
+<!-- Legend -->
+<circle cx="274.71" cy="730" r="5" fill="#0F172A"/>
+<circle cx="291.71" cy="730" r="6.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.2"/>
+<circle cx="291.71" cy="730" r="3.5" fill="#0F172A"/>
+<text x="305.71" y="733.5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#334155">Start / End</text>
+<rect x="383.66" y="723" width="24" height="14" rx="4" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<text x="413.66" y="733.5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#334155">Activity</text>
+<polygon points="483.51,723 492.51,730 483.51,737 474.51,730" fill="#FFFFFF" stroke="#334155" stroke-width="1.4"/>
+<text x="498.51" y="733.5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#334155">Decision / Merge</text>
+<line x1="600.78" y1="730" x2="622.28" y2="730" stroke="#2563EB" stroke-width="1.6"/>
+<polygon points="628.78,730 621.28,726.2 621.28,733.8" fill="#2563EB"/>
+<text x="634.78" y="733.5" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="9.5" fill="#334155">Conditional Jump</text>
+</svg>

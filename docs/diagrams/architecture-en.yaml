@@ -1,0 +1,67 @@
+title: "using-rc (rcctl) Preflight, Launch, and Lifecycle Flow"
+theme: clean
+lang: en
+phase_style: band
+phases:
+  - id: phase_preflight
+    title: "Phase 1: Validation and Win32 Preflight"
+    subtitle: "Zero WMI / sub-millisecond Win32 checks"
+    color: slate
+    nodes:
+      - type: start
+        id: start
+      - type: step
+        id: validate
+        label: "Validate Arguments and Guards"
+        sub: "Check directory, quoting rules, GUID, and mode"
+      - type: step
+        id: preflight
+        label: "Run Win32 Environment Preflight"
+        sub: "Check free RAM >= 2GB and interactive desktop"
+      - type: decision
+        id: desk_ok
+        label: "Desktop and RAM Ready?"
+        pass_guard: "[Pass]"
+        branch_guard: "[Blocked]"
+        goto: end_done
+        rail: right
+        rail_label: "Isolated Exit 8 (print command) / Low RAM Exit 4"
+      - type: step
+        id: auto_resume
+        label: "Scan Project Transcripts"
+        sub: "Locate latest user-turn GUID on --auto-resume"
+  - id: phase_launch
+    title: "Phase 2: Environment Sanitization and Launch"
+    subtitle: "Prevent child-session and monochrome leaks"
+    color: teal
+    nodes:
+      - type: step
+        id: sanitize_env
+        label: "Sanitize Inherited Environment"
+        sub: "Strip transient CLAUDE*, NO_COLOR, and WT_*"
+        note:
+          side: right
+          text: "Preserves persistent User/Machine Registry keys"
+      - type: step
+        id: launch_wt
+        label: "Launch Windows Terminal Tab"
+        sub: "Run claude -n Name --remote-control Name ; exit 0"
+  - id: phase_verify
+    title: "Phase 3: Remote PEB Verification and Lifecycle"
+    subtitle: "Guarantee safe hosting outside low-memory reaper"
+    color: blue
+    nodes:
+      - type: step
+        id: scan_peb
+        label: "Read Remote PEB CommandLine"
+        sub: "Toolhelp32 + NT API name matching"
+      - type: step
+        id: walk_tree
+        label: "Walk Ancestor Process Chain"
+        sub: "Verify WindowsTerminal.exe host (safe from reaper)"
+      - type: step
+        id: report_ok
+        label: "Report PID and Process Chain"
+        sub: "Supports list audit and graceful tab close"
+      - type: end
+        id: end_done

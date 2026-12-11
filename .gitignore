@@ -4,6 +4,7 @@ dist/
 *.exe
 *.out
 *.test
+coverage
 coverage.out
 
 # OS & editor artifacts

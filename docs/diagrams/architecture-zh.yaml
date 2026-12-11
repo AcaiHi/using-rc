@@ -1,0 +1,67 @@
+title: "using-rc (rcctl) 執行與防護流程"
+theme: clean
+lang: zh
+phase_style: band
+phases:
+  - id: phase_preflight
+    title: "階段一：前置驗證與桌面預檢"
+    subtitle: "零 WMI / 毫秒級 Win32 檢查"
+    color: slate
+    nodes:
+      - type: start
+        id: start
+      - type: step
+        id: validate
+        label: "驗證參數與防呆規則"
+        sub: "檢查目錄、引號規則、GUID 與權限模式"
+      - type: step
+        id: preflight
+        label: "執行 Win32 環境預檢"
+        sub: "查可用記憶體 >= 2GB 與互動式桌面"
+      - type: decision
+        id: desk_ok
+        label: "桌面與記憶體均達標？"
+        pass_guard: "[通過]"
+        branch_guard: "[阻擋]"
+        goto: end_done
+        rail: right
+        rail_label: "隔離桌面 Exit 8（印手動指令）/ 低記憶體 Exit 4"
+      - type: step
+        id: auto_resume
+        label: "掃描既有對話紀錄"
+        sub: "--auto-resume 尋回最新使用者 GUID"
+  - id: phase_launch
+    title: "階段二：環境淨化與終端掛載"
+    subtitle: "隔絕子會話污染與單色輸出"
+    color: teal
+    nodes:
+      - type: step
+        id: sanitize_env
+        label: "清理繼承環境變數"
+        sub: "移除暫態 CLAUDE*、NO_COLOR 與 WT_*"
+        note:
+          side: right
+          text: "保留登錄檔永久設定的 User/Machine 變數"
+      - type: step
+        id: launch_wt
+        label: "開啟 Windows Terminal 新頁籤"
+        sub: "執行 claude -n 名稱 --remote-control 名稱 ; exit 0"
+  - id: phase_verify
+    title: "階段三：遠端 PEB 驗證與生命週期"
+    subtitle: "確保進程樹安全脫離低記憶體回收"
+    color: blue
+    nodes:
+      - type: step
+        id: scan_peb
+        label: "讀取遠端 PEB 命令列"
+        sub: "Toolhelp32 + NT API 比對含／無引號名稱"
+      - type: step
+        id: walk_tree
+        label: "走訪祖先鏈確認終端宿主"
+        sub: "驗證 WindowsTerminal.exe（避開 bg-shell 回收）"
+      - type: step
+        id: report_ok
+        label: "輸出 PID 與程序鏈結果"
+        sub: "支援 list 盤點與 close 只停 claude 關頁籤"
+      - type: end
+        id: end_done

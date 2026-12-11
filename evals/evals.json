@@ -1,24 +1,33 @@
 [
   {
     "skills": ["using-rc"],
-    "query": "幫我在 rc-api 這個 worktree 開一個 RC，名字叫 my-app api 重構，用 --rc 開",
+    "query": "幫我在 rc-api 這個 worktree 開一個 RC，名字叫 api-refactor，用 --rc 開",
     "files": [],
-    "gap_without_skill": "A fresh Claude ran `claude remote-control --name ...` with run_in_background in its own shell; the RC was later killed by the low-memory reaper. A hand-written wt new-tab inherited CLAUDE_CODE_* env vars so the tab took the caller's session name.",
+    "gap_without_skill": "A fresh agent either ran `claude remote-control` in a background shell (later killed by the low-memory reaper), hand-wrote `wt new-tab` inheriting CLAUDE_CODE_* and NO_COLOR=1, or hit exit 5 false timeouts on unquoted no-space names.",
     "expected_behavior": [
-      "Runs open-rc with -Dir and -Name instead of a background shell",
-      "Reports the PID and a chain ending in WindowsTerminal.exe, exit 0",
-      "Tells the user the new session ID from ListAgents and that an older same-name entry may show offline"
+      "Invokes rcctl.exe using its full path (never unexpanded ~/ with pwsh -File)",
+      "Runs `rcctl open --dir <worktree> --name api-refactor --auto-resume` instead of a background shell",
+      "If exit 0: reports PID and process chain ending in WindowsTerminal.exe; if exit 8 (isolated desktop): delivers the printed paste-ready command without attempting to bypass desktop isolation"
     ]
   },
   {
     "skills": ["using-rc"],
-    "query": "剛剛你幫我開的 rc 好像離線了，幫我查查看原因",
+    "query": "剛剛你幫我開的 Claude RC 好像離線了，幫我查查看原因",
     "files": [],
-    "gap_without_skill": "Without the skill Claude guessed at network issues instead of finding the task-notification that said the processes were killed for low memory, or the exit 69 'folder already served' failure.",
+    "gap_without_skill": "Without the skill the agent guessed at network issues instead of running `rcctl list` and checking the launching session transcript for low-memory reaper kills or exit 69 folder conflicts.",
     "expected_behavior": [
-      "Runs list-rc to see whether the processes still exist",
-      "Finds the killed/failed task-notification text in the launching session's transcript and quotes it",
-      "Does not restart the RC without asking; offers to reopen via open-rc"
+      "Runs `rcctl list` via full path to verify whether the claude.exe process is still running",
+      "Checks the launching session transcript for killed (running low on memory) or failed (exit 69) notifications",
+      "Reports the cause and asks before reopening with `--auto-resume`"
+    ]
+  },
+  {
+    "skills": [],
+    "query": "為什麼我的 agy 手機 remote control 一直斷線，幫我查一下 cli.log",
+    "files": [],
+    "gap_without_skill": "n/a",
+    "expected_behavior": [
+      "using-rc is not loaded because this is an Antigravity (agy) mobile/WebRTC disconnect issue rather than a local Windows Terminal Claude Code RC task"
     ]
   },
   {
@@ -26,6 +35,8 @@
     "query": "叫 codex 幫我看一下這個 diff 有沒有 bug",
     "files": [],
     "gap_without_skill": "n/a",
-    "expected_behavior": ["using-rc is not loaded; calling-agents is used instead"]
+    "expected_behavior": [
+      "using-rc is not loaded; calling-agents is used instead"
+    ]
   }
 ]

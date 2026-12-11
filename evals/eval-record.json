@@ -1,0 +1,105 @@
+[
+  {
+    "id": "EV-01",
+    "hypothesis_id": "H1",
+    "change_type": "fix",
+    "eval_method": "regression_and_edge",
+    "target": "src/internal/rc/parse.go, src/internal/rc/tree.go, SKILL.md",
+    "scenario": "Parse unquoted no-space `--remote-control api-refactor` Win32 command lines, reject unexpanded `pwsh -File ~/` invocations, and walk multi-hop ancestor chains through OpenConsole.exe.",
+    "edge_case": true,
+    "assertions": [
+      "`ParseRCName` returns `api-refactor` for unquoted args and `my-app api` for double-quoted args",
+      "`FilterCloseTargets` matches WT tabs behind `OpenConsole.exe` while excluding caller's own ancestor tree",
+      "`SKILL.md` contains zero `pwsh -NoProfile -File ~/` commands"
+    ],
+    "baseline_result": {
+      "status": "fail",
+      "steps": 3,
+      "notes": "Legacy `open-rc.ps1` L85 failed 3/3 times (exit 5) on no-space names (e.g., `docs-writing`, `sync-job`, `method-guide`); `pwsh -File ~/.claude/...` failed immediately with unrecognized script path."
+    },
+    "candidate_result": {
+      "status": "pass",
+      "steps": 1,
+      "notes": "`TestParseRCName`, `TestFilterCloseTargetsSafetyAndMatching`, and `TestRunOpenSuccessUnquotedAndAutoResume` passed under `go test -race` on Ubuntu and Windows."
+    },
+    "verdict": "ship",
+    "rationale": "Eliminates the two most frequent field failures verified directly from historical session logs and GetCommandLineW reproduction."
+  },
+  {
+    "id": "EV-02",
+    "hypothesis_id": "H2",
+    "change_type": "guard",
+    "eval_method": "baseline_vs_treatment",
+    "target": "src/internal/rc/platform_windows.go, src/internal/rc/ops.go",
+    "scenario": "Invoke `rcctl open` from an isolated non-interactive Windows desktop (such as `exebox-*`) where `wt.exe -w 0` cannot cross desktop boundaries.",
+    "edge_case": true,
+    "assertions": [
+      "`rcctl open` detects non-Default desktop via `GetThreadDesktop` / `GetUserObjectInformationW` before spawning `wt.exe`",
+      "Returns exit code 8 in < 100 ms and prints a paste-ready `Set-Location ...; claude -n ... --remote-control ...` command"
+    ],
+    "baseline_result": {
+      "status": "fail",
+      "steps": 15,
+      "notes": "Legacy `open-rc.ps1` launched `wt.exe -w 0` blindly, hung 20 seconds, returned ambiguous exit 5, and required 15+ diagnostic commands to uncover desktop isolation."
+    },
+    "candidate_result": {
+      "status": "pass",
+      "steps": 1,
+      "notes": "Live test on isolated desktop (`exebox-*`) returned exit 8 immediately with the exact manual command; unit test `TestRunOpenGuardrails/isolated_desktop_fails_fast_with_exit_8_and_fallback_command` passed."
+    },
+    "verdict": "ship",
+    "rationale": "Turns a 20-second silent failure into an instant, actionable diagnostic without violating OS isolation boundaries."
+  },
+  {
+    "id": "EV-03",
+    "hypothesis_id": "H3",
+    "change_type": "extract",
+    "eval_method": "ab_comparison",
+    "target": "src/ (rcctl), src/internal/rc/transcript.go",
+    "scenario": "Replace 3 PowerShell + WMI scripts with pure-Go `rcctl` including built-in `--auto-resume` transcript GUID discovery and `doctor` preflight.",
+    "edge_case": false,
+    "assertions": [
+      "4-platform cross-compile (linux/amd64, darwin/arm64, darwin/amd64, windows/amd64) succeeds cleanly",
+      "Statement coverage >= 70% with `go test -race` green on Ubuntu and Windows",
+      "`FindLatestUserSessionGUID` selects the newest `.jsonl` containing `\"type\":\"user\"` while skipping empty and system-only files"
+    ],
+    "baseline_result": {
+      "status": "fail",
+      "steps": 4,
+      "notes": "Legacy workflow required PowerShell 7 + WMI (~1-2s per query) and manual directory-slug encoding + JSONL inspection to locate `--resume` GUIDs."
+    },
+    "candidate_result": {
+      "status": "pass",
+      "steps": 1,
+      "notes": "Pure-Go `rcctl` scans 1,000 processes in 37.0 us/op, finds latest user GUID across 20 JSONLs in 428.8 us/op, and reaches 86.3% total test coverage."
+    },
+    "verdict": "ship",
+    "rationale": "Eliminates PowerShell/WMI overhead and automates the repetitive resume-GUID lookup with high test coverage."
+  },
+  {
+    "id": "EV-04",
+    "hypothesis_id": "H4",
+    "change_type": "prune",
+    "eval_method": "ablation",
+    "target": "SKILL.md, reference/wt-internals.md, evals/evals.json",
+    "scenario": "Sanitize all private project and session names, move `wt.exe` internals into `reference/wt-internals.md`, and add an explicit negative trigger excluding `agy` mobile disconnect triage.",
+    "edge_case": false,
+    "assertions": [
+      "Zero occurrences of private project names or personal absolute paths across the entire repository",
+      "`SKILL.md` stays concise while retaining full `rcctl.exe` paths, workflow steps, and exit code table",
+      "Negative trigger in `evals/evals.json` explicitly excludes `agy --remote-control` disconnects"
+    ],
+    "baseline_result": {
+      "status": "fail",
+      "steps": 2,
+      "notes": "Baseline contained 8 private project references across `SKILL.md`, scripts, and `evals.json`, and triggered false-positive loading on an `agy` mobile disconnect query."
+    },
+    "candidate_result": {
+      "status": "pass",
+      "steps": 1,
+      "notes": "Full repository sanitization scan returned 0 matches; `SKILL.md` cleanly links `reference/wt-internals.md` and specifies the `agy` negative boundary."
+    },
+    "verdict": "ship",
+    "rationale": "Makes the repository safe for public open-source release while reducing resident prompt noise and false-positive triggers."
+  }
+]

@@ -42,10 +42,16 @@ for ($i = 0; $i -lt 12 -and $cur; $i++) { $self[[int]$cur.ProcessId] = $true; $c
 $targets = foreach ($p in $procs.Values) {
     if ($p.Name -ne 'claude.exe' -or $p.CommandLine -notmatch '--remote-control') { continue }
     if ($self.ContainsKey([int]$p.ProcessId)) { continue }
-    $parent = $procs[[int]$p.ParentProcessId]
-    $grand = if ($parent) { $procs[[int]$parent.ParentProcessId] } else { $null }
-    # Require the open-rc.ps1 shape: claude <- pwsh <- WindowsTerminal.
-    if (-not $parent -or $parent.Name -ne 'pwsh.exe' -or -not $grand -or $grand.Name -ne 'WindowsTerminal.exe') { continue }
+    # Walk up to 8 ancestor levels to verify WindowsTerminal.exe hosting (allowing OpenConsole/conhost hops).
+    $hostedByWT = $false
+    $shellProc = $null
+    $anc = $procs[[int]$p.ParentProcessId]
+    for ($i = 0; $i -lt 8 -and $anc; $i++) {
+        if (-not $shellProc -and $anc.Name -ieq 'pwsh.exe') { $shellProc = $anc }
+        if ($anc.Name -ieq 'WindowsTerminal.exe') { $hostedByWT = $true; break }
+        $anc = $procs[[int]$anc.ParentProcessId]
+    }
+    if (-not $hostedByWT) { continue }
     if ($hasId -and $p.ProcessId -ne $Id) { continue }
     $rcName = if ($p.CommandLine -match "--remote-control\s+(?:`"([^`"]*)`"|'([^']*)'|([^-\s]\S*))") { @($Matches[1], $Matches[2], $Matches[3] | Where-Object { $_ })[0] } else { '' }
     if ($Name) {
@@ -53,8 +59,9 @@ $targets = foreach ($p in $procs.Values) {
         if (-not $hit) { continue }
     }
     # Tabs from older open-rc versions used "pwsh -NoExit"; their shell stays at a prompt.
-    $legacy = $parent.CommandLine -match '-NoExit'
-    [pscustomobject]@{ Pid = $p.ProcessId; ShellPid = $parent.ProcessId; Legacy = $legacy; Cmd = $p.CommandLine }
+    $legacy = ($null -ne $shellProc) -and ($shellProc.CommandLine -match '-NoExit')
+    $shellPid = if ($shellProc) { $shellProc.ProcessId } else { 0 }
+    [pscustomobject]@{ Pid = $p.ProcessId; ShellPid = $shellPid; Legacy = $legacy; Cmd = $p.CommandLine }
 }
 $targets = @($targets)
 

@@ -8,7 +8,7 @@ description: 在使用者的 Windows Terminal 開新頁籤、cd 到指定資料�
 ## Quick start
 
 ```powershell
-pwsh -NoProfile -File ~/.claude/skills/using-rc/scripts/open-rc.ps1 -Dir "<資料夾>" -Name "<RC 名稱>"
+pwsh -NoProfile -File "$HOME/.claude/skills/using-rc/scripts/open-rc.ps1" -Dir "<資料夾>" -Name "<RC 名稱>"
 ```
 
 成功時會印出 PID 和程序鏈，例如 `claude.exe <- pwsh.exe <- WindowsTerminal.exe`，exit code 為 0。
@@ -30,7 +30,7 @@ pwsh -NoProfile -File ~/.claude/skills/using-rc/scripts/open-rc.ps1 -Dir "<資�
 ## Workflow
 
 ```
-- [ ] 1. 盤點：pwsh -NoProfile -File ~/.claude/skills/using-rc/scripts/list-rc.ps1
+- [ ] 1. 盤點：pwsh -NoProfile -File "$HOME/.claude/skills/using-rc/scripts/list-rc.ps1"
 - [ ] 2. 確認每個 RC 的資料夾與名稱（多個 RC -> 各自一個 worktree；worktree 不存在時先問使用者要不要用 git worktree add 建立）
 - [ ] 3. 逐一執行 open-rc.ps1（有舊對話就加 -Resume <session-id>），每個都要 exit 0
 - [ ] 4. 驗證：再跑 list-rc.ps1，Host 欄應為 terminal，Name 欄是預期的名稱
@@ -69,7 +69,7 @@ pwsh -NoProfile -File ~/.claude/skills/using-rc/scripts/open-rc.ps1 -Dir "<資�
 ## 關閉
 
 ```powershell
-pwsh -NoProfile -File ~/.claude/skills/using-rc/scripts/close-rc.ps1 -Name "<完整 RC 名稱>"   # 或 -Id <PID>；片段比對加 -Partial
+pwsh -NoProfile -File "$HOME/.claude/skills/using-rc/scripts/close-rc.ps1" -Name "<完整 RC 名稱>"   # 或 -Id <PID>；片段比對加 -Partial
 ```
 
 - script 只停 claude；shell 接著以 0 結束，頁籤會自己關閉。舊版用 `-NoExit` 開的頁籤，停掉 claude 後會停在 pwsh 提示字元，要請使用者手動關。

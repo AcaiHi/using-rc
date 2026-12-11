@@ -34,8 +34,8 @@ function Fail([int]$code, [string]$msg) { [Console]::Error.WriteLine("open-rc: $
 
 if (-not (Test-Path -LiteralPath $Dir -PathType Container)) { Fail 2 "directory not found: $Dir" }
 $Dir = (Resolve-Path -LiteralPath $Dir).Path
-# ';' is wt.exe's command separator and "'" breaks the inner pwsh quoting.
-if ($Name -match "[;']") { Fail 2 "name must not contain ';' or single quote: $Name" }
+# ';' is wt.exe's command separator, "'" breaks inner pwsh quoting, and '"' breaks Win32 arg matching.
+if ($Name -match "[;'\""]") { Fail 2 "name must not contain ';', single quote, or double quote: $Name" }
 if ($Title -match '[;"]') { Fail 2 "title must not contain ';' or double quote" }
 # A trailing backslash would escape the closing quote in the wt argument; refuse drive roots.
 $Dir = $Dir.TrimEnd([char]92)
@@ -78,11 +78,20 @@ if ($PermissionMode) { $inner += " --permission-mode $PermissionMode" }
 $wtArgs = @('-w', '0', 'new-tab', '-d', "`"$Dir`"", '--title', "`"$Title`"", 'pwsh', '-NoLogo', '-Command', $inner, '\;', 'exit', '0')
 Start-Process -FilePath $wt.Source -ArgumentList $wtArgs
 
+function Extract-RcName([string]$cmdLine) {
+    if ($cmdLine -match "--remote-control\s+(?:`"([^`"]*)`"|'([^']*)'|([^-\s]\S*))") {
+        return @($Matches[1], $Matches[2], $Matches[3] | Where-Object { $_ })[0]
+    }
+    return ''
+}
+
 $proc = $null
 $deadline = (Get-Date).AddSeconds($WaitSec)
 while (-not $proc -and (Get-Date) -lt $deadline) {
     Start-Sleep -Milliseconds 500
-    $proc = Get-RcProcs | Where-Object { $before -notcontains $_.ProcessId -and $_.CommandLine.Contains("--remote-control `"$Name`"") } | Select-Object -First 1
+    $proc = Get-RcProcs | Where-Object {
+        $before -notcontains $_.ProcessId -and ((Extract-RcName $_.CommandLine) -ieq $Name)
+    } | Select-Object -First 1
 }
 if (-not $proc) { Fail 5 "no new claude --remote-control process for '$Name' within $WaitSec s; look at the tab for a trust prompt or an error" }
 

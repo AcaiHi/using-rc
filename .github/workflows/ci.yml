@@ -7,8 +7,8 @@ on:
     branches: [main]
 
 jobs:
-  powershell-check:
-    name: PowerShell Check (${{ matrix.os }})
+  test:
+    name: Test (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
@@ -18,36 +18,39 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Validate PowerShell AST & hygiene
-        shell: pwsh
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache-dependency-path: src/go.mod
+
+      - name: Vet
+        working-directory: src
+        run: go vet ./...
+
+      - name: Test (race detector)
+        working-directory: src
+        run: go test -race -count=1 -v ./...
+
+  cross-build:
+    name: Cross-Compile Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+          cache-dependency-path: src/go.mod
+
+      - name: Build for Linux, macOS, and Windows
+        working-directory: src
         run: |
-          $ErrorActionPreference = 'Stop'
-          $scripts = Get-ChildItem -Path scripts -Filter '*.ps1' -ErrorAction SilentlyContinue
-          foreach ($s in $scripts) {
-            $tokens = $null
-            $errors = $null
-            [System.Management.Automation.Language.Parser]::ParseFile($s.FullName, [ref]$tokens, [ref]$errors) | Out-Null
-            if ($errors.Count -gt 0) {
-              Write-Error "Syntax errors in $($s.Name): $($errors | Out-String)"
-            }
-            Write-Host "AST OK: $($s.Name)"
-          }
-          if (Test-Path evals/evals.json) {
-            Get-Content evals/evals.json -Raw | ConvertFrom-Json | Out-Null
-            Write-Host "JSON OK: evals/evals.json"
-          }
-          $skill = Get-Content SKILL.md -Raw
-          if ($skill -match '-File\s+~/') {
-            Write-Error "SKILL.md must not pass unexpanded ~/ to pwsh -File"
-          }
-          # Regression test for unquoted vs quoted --remote-control parsing
-          $rx = "--remote-control\s+(?:`"([^`"]*)`"|'([^']*)'|([^-\s]\S*))"
-          foreach ($pair in @(
-            @('claude.exe -n thesis-writing --remote-control thesis-writing', 'thesis-writing'),
-            @('claude.exe -n "my-app api" --remote-control "my-app api"', 'my-app api')
-          )) {
-            if ($pair[0] -notmatch $rx) { Write-Error "Failed to parse: $($pair[0])" }
-            $got = @($Matches[1], $Matches[2], $Matches[3] | Where-Object { $_ })[0]
-            if ($got -ne $pair[1]) { Write-Error "Expected '$($pair[1])', got '$got'" }
-          }
-          Write-Host "PowerShell regression checks passed"
+          mkdir -p ../dist
+          GOOS=linux   GOARCH=amd64 go build -ldflags "-s -w -X main.version=ci" -o ../dist/rcctl-linux-amd64 .
+          GOOS=darwin  GOARCH=arm64 go build -ldflags "-s -w -X main.version=ci" -o ../dist/rcctl-darwin-arm64 .
+          GOOS=darwin  GOARCH=amd64 go build -ldflags "-s -w -X main.version=ci" -o ../dist/rcctl-darwin-amd64 .
+          GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -X main.version=ci" -o ../dist/rcctl-windows-amd64.exe .
+          ls -lh ../dist

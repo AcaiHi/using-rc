@@ -75,7 +75,7 @@ func newHealthyMock(t *testing.T) *mockBackend {
 		paths: map[string]string{
 			"wt.exe":     `C:\WindowsApps\wt.exe`,
 			"pwsh.exe":   `C:\Program Files\PowerShell\7\pwsh.exe`,
-			"claude.exe": `C:\Users\dev\.local\bin\claude.exe`,
+			"claude.exe": `C:\Users\<user>\.local\bin\claude.exe`,
 		},
 		selfPID: 9999,
 		now:     time.Date(2026, 12, 11, 10, 0, 0, 0, time.UTC),

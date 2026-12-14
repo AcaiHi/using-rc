@@ -31,7 +31,7 @@ func (s *StubBackend) ClaudeProjectsRoot() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(home, ".claude", "projects")
+	return filepath.Join(home, ".claude", "projects") // skill-lint:allow:no-hardcoded-engine-dir
 }
 
 func (s *StubBackend) ListProcesses() ([]ProcessInfo, error) {

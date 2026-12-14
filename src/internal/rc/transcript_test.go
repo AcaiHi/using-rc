@@ -9,7 +9,7 @@ import (
 
 func TestFindLatestUserSessionGUID(t *testing.T) {
 	root := t.TempDir()
-	targetDir := `D:\work\my-app`
+	targetDir := filepath.Join(t.TempDir(), "my-app")
 	projDir := filepath.Join(root, EncodeClaudeProjectDir(targetDir))
 	if err := os.MkdirAll(projDir, 0o755); err != nil {
 		t.Fatal(err)
@@ -47,7 +47,7 @@ func TestFindLatestUserSessionGUID(t *testing.T) {
 	}
 
 	// Non-existent project directory should gracefully return empty string without error.
-	got, err = FindLatestUserSessionGUID(root, `D:\work\unknown-project`)
+	got, err = FindLatestUserSessionGUID(root, filepath.Join(t.TempDir(), "unknown-project"))
 	if err != nil || got != "" {
 		t.Fatalf("expected empty result for unknown dir, got (%q, %v)", got, err)
 	}

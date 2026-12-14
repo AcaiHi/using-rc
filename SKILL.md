@@ -1,44 +1,31 @@
 ---
 name: using-rc
-description: 在使用者的 Windows Terminal 開新頁籤、cd 到指定資料夾，並以純 Go 工具 rcctl 啟動互動式 Claude Code Remote Control（claude -n '<名稱>' --remote-control '<名稱>'），讓使用者從 claude.ai/code 或手機接手；也負責盤點本機 RC、判斷 Claude Code RC 為什麼離線、自動接續舊對話（--auto-resume）與優雅關閉。當使用者說「關掉 RC」「close rc」「開一個 RC」「幫我開 rc」「用 --rc 開」「每個模組開一個 RC」「RC 離線了」「RC 怎麼斷了」「remote control」「remote-control」「在終端機開新頁籤跑 claude」時使用。不負責非互動式呼叫其他 agent CLI（用 calling-agents）、遠端主機操作（用 using-server），也不負責 Antigravity（agy --remote-control）的手機或 WebRTC 網路斷線排查。
+description: 在使用者的 Windows Terminal 開新頁籤、cd 到指定資料夾，並以純 Go 工具 rcctl 啟動互動式 Claude Code Remote Control（claude -n '<名稱>' --remote-control '<名稱>'），讓使用者從 claude.ai/code 或手機接手；也負責盤點本機 RC、判斷 Claude Code RC 為什麼離線、自動接續舊對話（--auto-resume）與優雅關閉。當使用者說「關掉 RC」「close rc」「開一個 RC」「幫我開 rc」「用 --rc 開」「每個模組開一個 RC」「RC 離線了」「RC 怎麼斷了」「remote control」「remote-control」「在終端機開新頁籤跑 claude」時使用。不負責非互動式呼叫其他 agent CLI、遠端 SSH 主機維運，也不負責 Antigravity（agy --remote-control）的手機或 WebRTC 網路斷線排查。
 ---
 
 # Using RC（`rcctl`）
 
 以零依賴純 Go Win32 CLI `rcctl` 管理本機 Windows Terminal 內的互動式 Claude Code Remote Control session，避免背景 shell 遭低記憶體回收機制殺掉、避免繼承子 session 與 `NO_COLOR` 環境變數，並確保關閉時自動收掉頁籤。
 
-## 執行檔位置（勿用相對路徑 `bin/rcctl.exe`）
+## 執行前提
 
-代理人的工作目錄通常位於專案根目錄而非本技能目錄，請一律使用完整路徑呼叫（PowerShell `-File` 舊式波浪號寫法已廢除）：
-
-- **PowerShell (Windows)**：
-  ```powershell
-  $EXE = "$HOME\.agents-hub\skills\using-rc\bin\rcctl.exe"
-  # 若未安裝 .agents-hub，改用：
-  # $EXE = "$HOME\.claude\skills\using-rc\bin\rcctl.exe"
-  ```
-- **Bash / Git Bash**：
-  ```bash
-  EXE="$HOME/.claude/skills/using-rc/bin/rcctl.exe"
-  ```
-
-若本機尚無編譯檔，於本技能 `src/` 目錄執行：`go build -ldflags "-s -w" -o ../bin/rcctl.exe .`。
+以下指令假設 `rcctl` 已安裝於 `PATH`；未安裝請見 [README.md](README.md)。
 
 ## 快速上手
 
 ```powershell
 # 1. 體檢環境（Windows Terminal、pwsh、claude、互動式桌面、可用記憶體）
-& $EXE doctor
+rcctl doctor
 
 # 2. 盤點本機所有執行中的 Claude RC（唯讀，支援 --json）
-& $EXE list
+rcctl list
 
 # 3. 開啟新頁籤並自動接回該資料夾最新既有對話（無舊對話則開新 session）
-& $EXE open --dir "C:\work\my-app" --name "my-app api" --auto-resume
+rcctl open --dir "C:\work\my-app" --name "my-app api" --auto-resume
 
 # 4. 預覽並關閉指定的 Windows Terminal RC（只停 claude，頁籤自動關閉）
-& $EXE close --name "my-app api" --dry-run
-& $EXE close --name "my-app api"
+rcctl close --name "my-app api" --dry-run
+rcctl close --name "my-app api"
 ```
 
 ## 核心規則
@@ -54,10 +41,10 @@ description: 在使用者的 Windows Terminal 開新頁籤、cd 到指定資料�
 ## 工作流程
 
 ```text
-- [ ] 1. 盤點：& $EXE list（必要時先跑 & $EXE doctor）
+- [ ] 1. 盤點：rcctl list（必要時先跑 rcctl doctor）
 - [ ] 2. 確認每個 RC 的資料夾與名稱（多模組 -> 各自獨立 worktree；不存在時先詢問是否 git worktree add）
-- [ ] 3. 逐一執行 & $EXE open --dir "<dir>" --name "<name>" --auto-resume（檢查 exit 0；若為 exit 8 則交付安全單行指令）
-- [ ] 4. 驗證：再跑 & $EXE list，確認 Host 為 terminal 且 Name 相符
+- [ ] 3. 逐一執行 rcctl open --dir "<dir>" --name "<name>" --auto-resume（檢查 exit 0；若為 exit 8 則交付安全單行指令）
+- [ ] 4. 驗證：再跑 rcctl list，確認 Host 為 terminal 且 Name 相符
 - [ ] 5. 回報：名稱、PID、資料夾、是否接續舊對話（Resume GUID）、目前可用記憶體；有 ListAgents 時附新 ID
 ```
 
@@ -87,7 +74,7 @@ description: 在使用者的 Windows Terminal 開新頁籤、cd 到指定資料�
 
 ## 排查 Claude Code RC 離線原因
 
-1. 執行 `& $EXE list`，確認目標程序是否仍在執行。
+1. 執行 `rcctl list`，確認目標程序是否仍在執行。
 2. 若程序已消失，於啟動該 RC 的母 session transcript 搜尋 `task-notification` 中的 `killed` 或 `failed` 原文（可搭配 `parsing-sessions`）：
    - `killed` 伴隨 `"running low on memory"`：遭低記憶體回收機制停掉。
    - `failed` 伴隨 exit code 69：同資料夾已有伺服器模式的 `claude remote-control`。

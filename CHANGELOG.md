@@ -4,6 +4,15 @@
 
 ---
 
+## [1.0.1] - 2026-12-14
+
+### Changed
+- **接入共用衛生閘門（`AcaiHi/skill-ci`）**：於 `.github/workflows/ci.yml` 新增 `hygiene` job 執行 `AcaiHi/skill-ci/.github/workflows/skill-hygiene.yml@v1`（#9）。
+- **跨平台可攜 `PATH` 命令契約**：改寫 `SKILL.md`、`README.md` 與 `README.en.md`，移除硬編碼技能目錄與 PowerShell `& $EXE` 探測樣板，改以直接呼叫 `rcctl` 為標準並補齊安裝至 `PATH` 指南；移除對未開源私有技能名稱之引用，改以能力語意表述邊界。
+- **測試與原始碼衛生清理**：將單元測試中的本機絕對路徑改為 `t.TempDir()` 或中性佔位路徑，並僅於讀取 Claude Code session 目錄的引擎適配行標註 `skill-lint:allow:no-hardcoded-engine-dir`。
+
+---
+
 ## [1.0.0] - 2026-12-11
 
 ### 架構重構：PowerShell 腳本 → 純 Go Win32 CLI（`rcctl`）（#3, #4）

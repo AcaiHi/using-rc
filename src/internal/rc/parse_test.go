@@ -13,7 +13,7 @@ func TestParseRCName(t *testing.T) {
 	}{
 		{
 			name:    "unquoted no-space name (regression for PR #2 / Issue #1)",
-			cmdLine: `"C:\Users\dev\.local\bin\claude.exe" -n api-refactor --remote-control api-refactor`,
+			cmdLine: `"C:\Users\<user>\.local\bin\claude.exe" -n api-refactor --remote-control api-refactor`,
 			want:    "api-refactor",
 		},
 		{
@@ -43,7 +43,7 @@ func TestParseRCName(t *testing.T) {
 		},
 		{
 			name:    "server mode without name",
-			cmdLine: `"C:\Users\dev\.local\bin\claude.exe" remote-control`,
+			cmdLine: `"C:\Users\<user>\.local\bin\claude.exe" remote-control`,
 			want:    "",
 		},
 	}
@@ -149,17 +149,17 @@ func TestCommandBuildersAndEncoding(t *testing.T) {
 		t.Fatalf("BuildInnerCommand = %q, want %q", inner, wantInner)
 	}
 
-	wtCmd := BuildWTCommandLine(`C:\WindowsApps\wt.exe`, `D:\work\my-app`, "RC-my-app", inner)
+	wtCmd := BuildWTCommandLine(`C:\WindowsApps\wt.exe`, `C:\work\my-app`, "RC-my-app", inner)
 	if !strings.Contains(wtCmd, `\; exit 0`) || !strings.Contains(wtCmd, `-w 0 new-tab`) {
 		t.Fatalf("unexpected WT command line: %q", wtCmd)
 	}
 
-	manual := BuildManualFallbackCommand(`D:\work\my-app`, "api", "", "")
-	if !strings.Contains(manual, `Set-Location -LiteralPath "D:\work\my-app"`) || !strings.Contains(manual, `claude -n 'api' --remote-control 'api'`) {
+	manual := BuildManualFallbackCommand(`C:\work\my-app`, "api", "", "")
+	if !strings.Contains(manual, `Set-Location -LiteralPath "C:\work\my-app"`) || !strings.Contains(manual, `claude -n 'api' --remote-control 'api'`) {
 		t.Fatalf("unexpected manual fallback: %q", manual)
 	}
 
-	if got := EncodeClaudeProjectDir(`D:\Project\my_app.v2\`); got != "D--Project-my-app-v2" {
-		t.Fatalf("EncodeClaudeProjectDir = %q, want %q", got, "D--Project-my-app-v2")
+	if got := EncodeClaudeProjectDir(`C:\work\my_app.v2\`); got != "C--work-my-app-v2" {
+		t.Fatalf("EncodeClaudeProjectDir = %q, want %q", got, "C--work-my-app-v2")
 	}
 }

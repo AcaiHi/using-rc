@@ -107,7 +107,7 @@ func (w *WindowsBackend) ClaudeProjectsRoot() string {
 	if err != nil {
 		return ""
 	}
-	return filepath.Join(home, ".claude", "projects")
+	return filepath.Join(home, ".claude", "projects") // skill-lint:allow:no-hardcoded-engine-dir
 }
 
 func (w *WindowsBackend) GetMemory() (MemoryInfo, error) {

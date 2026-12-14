@@ -152,7 +152,7 @@ func BuildManualFallbackCommand(dir, name, resume, permMode string) string {
 	return fmt.Sprintf(`Set-Location -LiteralPath "%s"; %s`, dir, inner)
 }
 
-// EncodeClaudeProjectDir converts a local directory path to Claude Code's ~/.claude/projects/<name> slug.
+// EncodeClaudeProjectDir converts a local directory path to Claude Code's projects/<name> directory slug.
 // Non-alphanumeric characters (except '-') are replaced with '-'.
 func EncodeClaudeProjectDir(dir string) string {
 	cleaned := strings.TrimRight(dir, `\/`)

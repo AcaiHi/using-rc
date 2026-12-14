@@ -28,7 +28,7 @@ func buildSyntheticProcessTree(n int) []ProcessInfo {
 }
 
 func BenchmarkParseRCName(b *testing.B) {
-	cmd := `"C:\Users\dev\.local\bin\claude.exe" --resume 12345678-1234-5678-9abc-1234567890ab -n "my-app api" --remote-control "my-app api"`
+	cmd := `"C:\Users\<user>\.local\bin\claude.exe" --resume 12345678-1234-5678-9abc-1234567890ab -n "my-app api" --remote-control "my-app api"`
 	b.ResetTimer()
 	for i := 0; i < b.N; i++ {
 		if got := ParseRCName(cmd); got != "my-app api" {
@@ -79,7 +79,7 @@ func BenchmarkFilterInheritedEnv(b *testing.B) {
 
 func BenchmarkFindLatestUserSessionGUID(b *testing.B) {
 	root := b.TempDir()
-	target := `D:\work\bench-app`
+	target := filepath.Join(root, "bench-app")
 	projDir := filepath.Join(root, EncodeClaudeProjectDir(target))
 	if err := os.MkdirAll(projDir, 0o755); err != nil {
 		b.Fatal(err)

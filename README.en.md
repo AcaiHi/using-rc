@@ -26,7 +26,7 @@ This repository packages a **zero-runtime-dependency pure-Go Win32 CLI (`rcctl`)
 | Close a tab cleanly without dead panes | "Close the `my-app api` RC" |
 | Check Windows Terminal & desktop readiness | "Run `rcctl doctor` to verify desktop and terminal readiness" |
 
-> **Scope boundary**: This skill strictly manages local Claude Code CLI Remote Control tabs hosted by Windows Terminal. Use `calling-agents` for non-interactive multi-agent CLI calls, `using-server` for remote hosts, and standard network/log diagnostics for Antigravity (`agy --remote-control`) mobile or WebRTC disconnects.
+> **Scope boundary**: This skill strictly manages local Claude Code CLI Remote Control tabs hosted by Windows Terminal. Non-interactive multi-agent CLI orchestration, remote SSH host administration, and Antigravity (`agy --remote-control`) mobile or WebRTC disconnect diagnostics are outside the scope of this tool.
 
 ---
 
@@ -152,22 +152,23 @@ using-rc/
 
 ## Installation
 
-### Option 1: Download Prebuilt Binary from GitHub Releases
+### Option 1: Download Prebuilt Binary from GitHub Releases and Add to `PATH`
 
-Grab `rcctl-<tag>-windows-amd64.exe` (with `checksums.txt`) from the [Releases page](https://github.com/AcaiHi/using-rc/releases) and place it in `bin/rcctl.exe` or anywhere on your `PATH`.
+Grab `rcctl-<tag>-windows-amd64.exe` (with `checksums.txt`) from the [Releases page](https://github.com/AcaiHi/using-rc/releases), rename it to `rcctl.exe`, and place it in any directory on your `PATH` (for example `%USERPROFILE%\bin` or `~/.local/bin`).
 
-### Option 2: Build from Source (Go 1.24+)
+### Option 2: Build from Source into `PATH` (Go 1.24+)
 
 ```powershell
 git clone https://github.com/AcaiHi/using-rc.git
 cd using-rc/src
-go build -ldflags "-s -w" -o ../bin/rcctl.exe .
-..\bin\rcctl.exe doctor
+# Install directly into GOPATH/bin (ensure $(go env GOPATH)\bin is on your PATH)
+go build -ldflags "-s -w -X main.version=v1.0.1" -o "$(go env GOPATH)\bin\rcctl.exe" .
+rcctl doctor
 ```
 
-### Install as an Agent Skill (Claude Code / Antigravity)
+### Install as an Agent Skill
 
-Place this repository under `~/.claude/skills/using-rc` (or link it via your skills hub), ensure `bin/rcctl.exe` is built, and ask your agent in plain language to open, list, diagnose, or close RC tabs.
+Place this repository in your Agent skills directory, ensure `rcctl` is available on `PATH`, and ask your agent in plain language to open, list, diagnose, or close RC tabs.
 
 ---
 

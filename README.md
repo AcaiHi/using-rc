@@ -26,7 +26,7 @@
 | 優雅關掉指定 RC 且不留空頁籤 | 「把 `my-app api` 那個 RC 關掉」 |
 | 先檢查這台環境能不能開新頁籤 | 「跑一下 `rcctl doctor` 看看 Windows Terminal 跟桌面狀態」 |
 
-> **邊界說明**：本工具專注管理本機 Windows Terminal 上的互動式 Claude Code CLI Remote Control。若是非互動式呼叫其他 Agent CLI 請交給 `calling-agents`；遠端 Linux 主機操作交給 `using-server`；Antigravity（`agy --remote-control`）的手機或 WebRTC 網路斷線排查亦不在本工具範圍內。
+> **邊界說明**：本工具專注管理本機 Windows Terminal 上的互動式 Claude Code CLI Remote Control。不負責非互動式呼叫其他 Agent CLI、遠端 SSH 主機維運，亦不涵蓋 Antigravity（`agy --remote-control`）的手機或 WebRTC 網路斷線排查。
 
 ---
 
@@ -152,22 +152,23 @@ using-rc/
 
 ## 安裝
 
-### 方式一：從 GitHub Releases 下載預編譯執行檔
+### 方式一：從 GitHub Releases 下載預編譯執行檔並放入 `PATH`
 
-前往 [Releases 頁面](https://github.com/AcaiHi/using-rc/releases) 下載 `rcctl-<tag>-windows-amd64.exe`（附 `checksums.txt` 驗證），放至 `bin/rcctl.exe` 或任意 `PATH` 目錄即可使用。
+前往 [Releases 頁面](https://github.com/AcaiHi/using-rc/releases) 下載 `rcctl-<tag>-windows-amd64.exe`（附 `checksums.txt` 驗證），重新命名為 `rcctl.exe` 並放至任一已加入 `PATH` 的目錄（例如 `%USERPROFILE%\bin` 或 `~/.local/bin`）即可直接以 `rcctl` 呼叫。
 
-### 方式二：從原始碼自行編譯（需 Go 1.24+）
+### 方式二：從原始碼自行編譯並安裝到 `PATH`（需 Go 1.24+）
 
 ```powershell
 git clone https://github.com/AcaiHi/using-rc.git
 cd using-rc/src
-go build -ldflags "-s -w" -o ../bin/rcctl.exe .
-..\bin\rcctl.exe doctor
+# 直接安裝至 GOPATH/bin（確認 $(go env GOPATH)\bin 已加入 PATH）
+go build -ldflags "-s -w -X main.version=v1.0.1" -o "$(go env GOPATH)\bin\rcctl.exe" .
+rcctl doctor
 ```
 
-### 作為 Agent Skill 安裝（Claude Code / Antigravity）
+### 作為 Agent Skill 安裝
 
-將本專案目錄放入 `~/.claude/skills/using-rc`（或透過 `.agents-hub` 掛載 Junction），確認 `bin/rcctl.exe` 已編譯就緒，對話時直接用自然語言請 Agent 開啟、盤點或關閉 RC 即可。
+將本專案目錄放入你的 Agent 技能目錄，確認 `rcctl` 可於 `PATH` 直接執行，對話時直接用自然語言請 Agent 開啟、盤點或關閉 RC 即可。
 
 ---
 
